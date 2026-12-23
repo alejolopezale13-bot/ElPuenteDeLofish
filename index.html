@@ -1,0 +1,363 @@
+<!-- ... existing code ... -->
+    /* "la podonga" special popup - HUGE & HILARIOUS */
+    #podonga-popup {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 45;
+      background: rgba(12, 4, 24, 0.72);
+      backdrop-filter: blur(5px);
+      padding: 16px;
+    }
+
+    .podonga-banner {
+      position: relative;
+      width: min(94vw, 760px);
+      background: linear-gradient(135deg, #ff2e88, #ff9900, #ffe600, #00e5c8, #9b2cff, #ff2e88);
+      background-size: 300% 300%;
+      border: 6px solid #fff7d1;
+      border-radius: 22px;
+      padding: clamp(28px, 5vw, 48px) clamp(20px, 4vw, 44px);
+      text-align: center;
+      box-shadow:
+        0 0 0 6px #4d0030,
+        0 0 60px rgba(255, 46, 136, 0.95),
+        0 0 110px rgba(0, 229, 200, 0.75);
+      animation:
+        podongaZoomPop 0.55s cubic-bezier(0.2, 1.75, 0.35, 1) forwards,
+        rainbowShift 2.5s linear infinite,
+        comicWiggle 0.45s ease-in-out 0.55s infinite alternate;
+    }
+
+    .podonga-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(28px, 6.8vw, 62px);
+      line-height: 1.25;
+      color: #ffffff;
+      text-shadow:
+        0 6px 0 #4d0030,
+        0 10px 0 #1f001a,
+        0 0 28px rgba(255, 255, 150, 0.95);
+      margin: 8px 0 14px 0;
+      letter-spacing: 2px;
+      animation: rainbowTextFlash 0.6s steps(2, end) infinite;
+    }
+
+    .podonga-subtitle {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: clamp(16px, 2.8vw, 24px);
+      color: #1b0729;
+      background: rgba(255, 255, 255, 0.92);
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 3px solid #4d0030;
+      box-shadow: 0 4px 0 #4d0030;
+      margin-bottom: 18px;
+    }
+
+    .podonga-emojis {
+      font-size: clamp(28px, 5vw, 44px);
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 6px;
+    }
+
+    .podonga-emojis span {
+      display: inline-block;
+      animation: emojiBounce 0.55s ease-in-out infinite alternate;
+    }
+
+    .podonga-emojis span:nth-child(2) { animation-delay: 0.1s; }
+    .podonga-emojis span:nth-child(3) { animation-delay: 0.2s; }
+    .podonga-emojis span:nth-child(4) { animation-delay: 0.3s; }
+    .podonga-emojis span:nth-child(5) { animation-delay: 0.4s; }
+    .podonga-emojis span:nth-child(6) { animation-delay: 0.5s; }
+
+    @keyframes podongaZoomPop {
+      0% { transform: scale(0.15) rotate(-14deg); opacity: 0; }
+      65% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-1deg); opacity: 1; }
+    }
+
+    @keyframes rainbowShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes comicWiggle {
+      from { transform: scale(1) rotate(-1.5deg); }
+      to { transform: scale(1.03) rotate(1.5deg); }
+    }
+
+    @keyframes rainbowTextFlash {
+      0% { color: #ffffff; }
+      50% { color: #fff666; }
+    }
+
+    @keyframes emojiBounce {
+      from { transform: translateY(0) scale(1) rotate(-10deg); }
+      to { transform: translateY(-14px) scale(1.25) rotate(12deg); }
+    }
+<!-- ... existing code ... -->
+    <!-- HUD (shown during gameplay) -->
+    <div id="hud" class="hidden">
+      <div class="hud-pill">
+        <span class="pixel-font" style="font-size: 11px; color: #00e5c8;" id="hud-counter">Cristal 1 / 10</span>
+        <div class="progress-tiles" id="progress-tiles"></div>
+      </div>
+      <div style="display: flex; gap: 8px; pointer-events: auto;">
+        <button id="music-btn" title="Música relajante" aria-label="Alternar música" style="background: rgba(14, 9, 28, 0.88); border: 2px solid #00e5c8; color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 0 14px rgba(0, 229, 200, 0.3);">
+          <span id="music-icon">🎵</span>
+        </button>
+        <button id="audio-btn" title="Sonido" aria-label="Alternar sonido">
+          <span id="audio-icon">🔊</span>
+        </button>
+      </div>
+    </div>
+<!-- ... existing code ... -->
+    <!-- Special HUGE & HILARIOUS "la podonga" Banner Popup for Q7 -->
+    <div id="podonga-popup" class="hidden">
+      <div class="podonga-banner">
+        <div class="podonga-emojis">
+          <span>😂</span><span>🤣</span><span>🎉</span><span>🔥</span><span>👑</span><span>🎺</span>
+        </div>
+        <div class="podonga-title">¡LA PODONGA!</div>
+        <div class="podonga-subtitle">¡OBVIO QUE ERA LA PODONGA! 🤣</div>
+        <br />
+        <button id="podonga-continue-btn" class="btn-teal" style="font-size: 13px; padding: 13px 26px;">
+          Continuar 😂
+        </button>
+      </div>
+    </div>
+<!-- ... existing code ... -->
+      podonga() {
+        // Playful comedic fanfare + horn ("ta-daaa!" + silly boing)
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const fanfare = [
+          { f: 523.25, t: 0, d: 0.14 },
+          { f: 659.25, t: 0.12, d: 0.14 },
+          { f: 783.99, t: 0.24, d: 0.18 },
+          { f: 1046.5, t: 0.42, d: 0.55 }
+        ];
+        fanfare.forEach((n) => {
+          setTimeout(() => this.playTone(n.f, n.d, "sawtooth", 0.065), n.t * 1000);
+          setTimeout(() => this.playTone(n.f * 0.5, n.d, "triangle", 0.08), n.t * 1000);
+        });
+        // Silly comedic boing!
+        setTimeout(() => this.playTone(210, 0.32, "sine", 0.12, 620), 560);
+        setTimeout(() => this.playTone(620, 0.22, "sine", 0.09, 280), 820);
+      }
+      chirp() {
+        this.playTone(1750, 0.07, "sine", 0.045, 2250);
+        setTimeout(() => this.playTone(1950, 0.08, "sine", 0.04, 2400), 85);
+      }
+      loveChord() {
+        const chord = [261.63, 329.63, 392.0, 493.88, 523.25];
+        chord.forEach((n, i) => setTimeout(() => this.playTone(n, 0.7, "sine", 0.07), i * 70));
+      }
+    }
+    const sfx = new SoundFX();
+
+    // ---------- 2B. RELAXING LO-FI / MUSIC-BOX BACKGROUND SOUNDTRACK ----------
+    class RelaxingMusic {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.delayNode = null;
+        this.isPlaying = false;
+        this.isMuted = false;
+        this.step = 0;
+        this.timer = null;
+
+        // Warm romantic progression: Fmaj7 -> Em7 -> Dm7 -> Cmaj7
+        this.chords = [
+          [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+          [164.81, 196.00, 246.94, 293.66, 392.00], // Em7
+          [146.83, 174.61, 220.00, 261.63, 329.63], // Dm9
+          [130.81, 164.81, 196.00, 246.94, 293.66]  // Cmaj9
+        ];
+        // Delicate music-box arpeggio melody notes
+        this.melodies = [
+          [523.25, 659.25, 587.33, 440.00],
+          [493.88, 587.33, 523.25, 392.00],
+          [440.00, 523.25, 493.88, 349.23],
+          [392.00, 493.88, 523.25, 659.25]
+        ];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.isMuted ? 0 : 0.16;
+
+          // Soft dreamy stereo-like delay for cozy reverb feel
+          this.delayNode = this.ctx.createDelay();
+          this.delayNode.delayTime.value = 0.36;
+          const feedback = this.ctx.createGain();
+          feedback.gain.value = 0.32;
+          const delayFilter = this.ctx.createBiquadFilter();
+          delayFilter.type = "lowpass";
+          delayFilter.frequency.value = 1400;
+
+          this.delayNode.connect(delayFilter);
+          delayFilter.connect(feedback);
+          feedback.connect(this.delayNode);
+          delayFilter.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      start() {
+        this.init();
+        if (this.isPlaying || !this.ctx) return;
+        this.isPlaying = true;
+        this.playBar();
+        this.timer = setInterval(() => this.playBar(), 3200);
+      }
+
+      toggle() {
+        this.isMuted = !this.isMuted;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(this.isMuted ? 0 : 0.16, this.ctx.currentTime, 0.12);
+        }
+        return this.isMuted;
+      }
+
+      playPadNote(freq, startTime, duration) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, startTime);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(900, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(0.06, startTime + 0.5);
+        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+        gain.connect(this.delayNode);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.1);
+      }
+
+      playBellNote(freq, startTime, duration) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(0.075, startTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        gain.connect(this.delayNode);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.1);
+      }
+
+      playBar() {
+        if (!this.ctx || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
+        const idx = this.step % this.chords.length;
+        const chord = this.chords[idx];
+        const melody = this.melodies[idx];
+
+        // Soft warm chord pad
+        chord.forEach((freq, i) => {
+          this.playPadNote(freq, now + i * 0.04, 3.1);
+        });
+
+        // Delicate music-box arpeggio
+        melody.forEach((freq, i) => {
+          this.playBellNote(freq, now + 0.35 + i * 0.72, 1.5);
+        });
+
+        this.step++;
+      }
+    }
+    const music = new RelaxingMusic();
+<!-- ... existing code ... -->
+    const progressTiles = document.getElementById("progress-tiles");
+    const musicBtn = document.getElementById("music-btn");
+    const musicIcon = document.getElementById("music-icon");
+    const audioBtn = document.getElementById("audio-btn");
+    const audioIcon = document.getElementById("audio-icon");
+    const introOverlay = document.getElementById("intro-overlay");
+    const startBtn = document.getElementById("start-btn");
+    const questionPanel = document.getElementById("question-panel");
+    const questionText = document.getElementById("question-text");
+    const optionsGrid = document.getElementById("options-grid");
+    const reviveOverlay = document.getElementById("revive-overlay");
+    const reviveBtn = document.getElementById("revive-btn");
+    const podongaPopup = document.getElementById("podonga-popup");
+    const podongaContinueBtn = document.getElementById("podonga-continue-btn");
+    const letterOverlay = document.getElementById("letter-overlay");
+<!-- ... existing code ... -->
+        // Special HUGE & HILARIOUS popup for Q7 ("la podonga")
+        if (q.specialPodonga) {
+          sfx.podonga();
+          podongaPopup.classList.remove("hidden");
+          spawnConfetti(state.girl.x + 40, state.girl.y - 70, 75);
+          spawnConfetti(state.girl.x - 40, state.girl.y - 90, 55);
+
+          let continued = false;
+          const continueAfterPodonga = () => {
+            if (continued) return;
+            continued = true;
+            podongaPopup.classList.add("hidden");
+            podongaContinueBtn.removeEventListener("click", continueAfterPodonga);
+            startJump(targetX, targetPanelIdx, true);
+          };
+
+          podongaContinueBtn.addEventListener("click", continueAfterPodonga);
+          setTimeout(continueAfterPodonga, 3100);
+        } else {
+          setTimeout(() => {
+            startJump(targetX, targetPanelIdx, true);
+          }, 260);
+        }
+<!-- ... existing code ... -->
+    // ---------- 6. EVENT LISTENERS ----------
+    musicBtn.addEventListener("click", () => {
+      music.start();
+      const muted = music.toggle();
+      musicIcon.textContent = muted ? "🔇" : "🎵";
+    });
+
+    audioBtn.addEventListener("click", () => {
+      const muted = sfx.toggle();
+      audioIcon.textContent = muted ? "🔇" : "🔊";
+    });
+
+    startBtn.addEventListener("click", () => {
+      sfx.init();
+      sfx.click();
+      music.start();
+      introOverlay.classList.add("hidden");
+      hud.classList.remove("hidden");
+      state.phase = "playing";
+      showQuestion();
+    });
+<!-- ... existing code ... -->
